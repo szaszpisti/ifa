@@ -10,6 +10,10 @@ sys.path.append(base_dir)
 import sqlite3
 import utils
 import hashlib
+import uj_diak_jelszo
+
+# Elkészítjük a 'diak-jelszo.csv'-t, hogy a legújabb KIR-t tudjuk használni.
+uj_diak_jelszo.main()
 
 DB = '../db/ifa.db'
 diak_jelszo = 'diak-jelszo.csv'

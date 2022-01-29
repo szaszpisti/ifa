@@ -111,5 +111,6 @@ def main():
     print('scp', ifa_jelszo, 'boxer:"/pub/titkarsag/fogadó\ óra"')
     os.chmod(diak_jelszo, 0o400)
 
-main()
+if __name__ == '__main__':
+    main()
 
