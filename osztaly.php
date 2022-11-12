@@ -38,7 +38,7 @@ function osztaly() {
         $ret .= "  <span class='osztaly_nev'><a href='?oszt=$oszt'>$onev</a></span>";
         $prev = $ev;
     }
-    $ret .= "<br>\n  <a href=\"?oszt=t\">tanárok</a><br>\n";
+    $ret .= "<br>\n  <span class='osztaly_nev' style='padding-top: 3pt;'><a href=\"?oszt=t\">tanárok</a></span><br>\n";
 
     // Ha van osztály paraméter, akkor az adott osztály listáját írjuk ki
 
