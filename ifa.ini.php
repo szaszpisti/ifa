@@ -22,7 +22,7 @@ define('ONLINE', false);
 /**
 # $dsn:
 #
-#   Az fogadóóra adatbázisának adatforrás neve.
+#   A fogadóóra adatbázisának adatforrás neve.
 #
 #   Megadható bárhogyan, akár a példától eltérő RDBMS használata is. Lényeg, hogy
 #   a végén legyen egy létező $dsn változó -- a PDO által várt
