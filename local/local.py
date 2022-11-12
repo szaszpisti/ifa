@@ -7,6 +7,7 @@ Elkészíti a "local.sql"-t, felhasználva a
 - diak-jelszo.csv
 fájlokat. Az első kettő a google könyvárban van,
 a "diak-jelszo.csv"-t az uj-diak-jelszo.py generálja.
+- meet.csv
 """
 
 import sys
@@ -26,8 +27,12 @@ if os.path.isfile(LOCAL):
     sys.exit()
 
 meets = {}
+# ID=1SoAgND9_R_qu_p8Mk8-XIDka2sF6iQ3jsOnbDf_ZdC8
+# gam user szasz.imre get drivefile $ID format csv targetfolder . targetname - | awk -F, '/@.*meet/{ print $2 "," $3 }' > meet.csv
 for sor in open('meet.csv'):
     email, meet = map(str.strip, sor.split(','))
+    if meet.startswith('meet'):
+        meet = 'https://' + meet
     meets[email] = meet
 
 i = 1000
