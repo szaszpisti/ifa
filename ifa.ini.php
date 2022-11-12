@@ -1,5 +1,7 @@
 <?php
-define('ONLINE', false);
+
+define('ONLINE', true);
+
 /*
  *   Ez a fájl az IFA (Iskolai Fogadóóra Adminisztráció) csomag része,
  *   This file is part of the IFA suite,
