@@ -114,8 +114,7 @@ div.spacer { clear: both; }
 	font-weight: bold;
 	background: #004656;
 	color: white;
-	padding: .5em;
-	padding-right: 1em;
+	padding: 15px 10px;
 }
 
 #osztaly a { padding: 3px 3px 0 3px; text-decoration: none; color: white;  }
@@ -124,11 +123,10 @@ div.spacer { clear: both; }
 #osztaly span { display: inline-block; width: 3em; }
 
 #osztaly p {
-	text-indent: -.7em;
+	text-indent: 0;
 	margin: 0;
 	padding: 0;
 	padding-bottom: .8em;
-	margin-left: .7em;
 }
 #osztaly p+p {
 	text-indent: -.7em;

@@ -24,7 +24,7 @@
 function osztaly() {
     global $db;
     global $baseurl;
-    $ret = "\n<p><a href='$baseurl?tip=admin&amp;id=0'>ADMIN</a><br>\n";
+    $ret = "\n<p><span class='admin' style='padding-bottom: 5px;'><a href='$baseurl?tip=admin&amp;id=0'>ADMIN</a></span><br>\n";
     $q = "SELECT * FROM Osztaly ORDER BY CAST(onev AS INTEGER), onev";
     $osztalyok = $db->query($q);
     $prev = '';
@@ -38,7 +38,7 @@ function osztaly() {
         $ret .= "  <span class='osztaly_nev'><a href='?oszt=$oszt'>$onev</a></span>";
         $prev = $ev;
     }
-    $ret .= "<br>\n  <span class='osztaly_nev' style='padding-top: 3pt;'><a href=\"?oszt=t\">tanárok</a></span><br>\n";
+    $ret .= "<br>\n  <span class='osztaly_nev' style='padding-top: 3px;'><a href=\"?oszt=t\">tanárok</a></span><br>\n";
 
     // Ha van osztály paraméter, akkor az adott osztály listáját írjuk ki
 
