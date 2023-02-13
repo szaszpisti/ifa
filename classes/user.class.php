@@ -292,11 +292,11 @@ class User
     function menu() {
         global $FA;
         $felirat = array(
-            'print'      => '<img class="menuicon" src="icons/print.png"><span class="menufelirat">Nyomtatás</span>',
-            'tablazat'   => '<img class="menuicon" src="icons/table.png"><span class="menufelirat">Táblázat</span>',
-            'osszesit'   => '<img class="menuicon" src="icons/list.png"><span class="menufelirat">Összesítés</span>',
-            'leiras'     => '<img class="menuicon" src="icons/info.png"><span class="menufelirat">Leírás</span>',
-            'exit'       => '<img class="menuicon" src="icons/exit.png"><span class="menufelirat">Kilépés</span>',
+            'print'      => '<img class="menuicon" src="icon/print.png"><span class="menufelirat">Nyomtatás</span>',
+            'tablazat'   => '<img class="menuicon" src="icon/table.png"><span class="menufelirat">Táblázat</span>',
+            'osszesit'   => '<img class="menuicon" src="icon/list.png"><span class="menufelirat">Összesítés</span>',
+            'leiras'     => '<img class="menuicon" src="icon/info.png"><span class="menufelirat">Leírás</span>',
+            'exit'       => '<img class="menuicon" src="icon/exit.png"><span class="menufelirat">Kilépés</span>',
         );
         $query_string = get('oszt') . '&' . get('tip') . '&' . get('id');
         $this->link = $_SERVER['PHP_SELF'] . '?' . $query_string;
