@@ -51,7 +51,7 @@ for sor in sorok:
 osztalyok = []
 for fonok in utils.osztalyfonok:
     fonok['osztaly'] = utils.Osztaly(fonok['oszt']).osztaly
-    fonok['id'] = tanar[fonok['oid']]
+    fonok['id'] = tanar[fonok['fonok']]
     osztalyok.append("INSERT INTO 'Osztaly' VALUES ('%(oszt)s', '%(osztaly)s', %(id)s);" % fonok)
 
 i = 2000
