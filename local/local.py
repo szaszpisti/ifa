@@ -38,7 +38,7 @@ for sor in open('meet.csv'):
 i = 1000
 tanarok = []
 tanar = {} # oid -> id összerendelés
-sorok = (open(base_dir + '%d/KIR-tanar.csv' % configuration.tanev)).readlines() + ['73322697948,Javora,Katalin', '71380190303,Balogh,Mónika']
+sorok = (open(base_dir + '%d/KIR-tanar.csv' % configuration.tanev)).readlines() + open('KIR-tanar-add.csv').read().splitlines()
 for sor in sorok:
     i += 1
     oid, vnev, knev = sor.strip().split(',')
