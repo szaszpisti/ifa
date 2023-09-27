@@ -11,7 +11,7 @@ a "diak-jelszo.csv"-t az uj-diak-jelszo.py generálja.
 """
 
 import sys
-base_dir = '/home/szaszi/g/'
+base_dir = '/home/szaszi/g/' # innen jön az utils
 sys.path.append(base_dir)
 
 import hashlib
@@ -74,4 +74,4 @@ with open(LOCAL, 'w') as out:
     print(file=out)
     print('END TRANSACTION;', file=out)
 
-print('./gen-db.php', LOCAL)
+print('./gen-db.sh\nUtána az ifa.db-t át kell rakni.', LOCAL)
