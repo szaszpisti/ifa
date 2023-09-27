@@ -2,8 +2,8 @@
 
 """
 Elkészíti a "local.sql"-t, felhasználva a
-- KIR-tanar.csv
-- osztalyfonok.csv
+- g/tanév/KIR-tanar.csv
+- utils -> osztalyfonok
 - diak-jelszo.csv
 fájlokat. Az első kettő a google könyvárban van,
 a "diak-jelszo.csv"-t az uj-diak-jelszo.py generálja.
