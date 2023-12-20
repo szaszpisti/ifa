@@ -22,9 +22,7 @@
  */
 
 require_once('ifa.ini.php');
-# Valahonnan megpróbáljuk a tcpdf-et betölteni:
-@include_once('tcpdf/tcpdf.php'); // vagy csomagból
-@include_once('vendor/autoload.php'); // vagy composerből
+require __DIR__ . '/vendor/autoload.php'; // vagy composerből
 
 /** Ha van tcpdf, akkor azt használjuk, egyébként az xls-t */
 if (class_exists('TCPDF')) {
