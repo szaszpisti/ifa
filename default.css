@@ -147,6 +147,10 @@ margin-left: .7em;
 	padding: 8px 1px 3px 1px;
 	background: white;
 }
+#menu a {
+	display: inline-block;
+	height: 1em;
+}
 .nowrap { white-space: nowrap; }
 
 .halvany {
