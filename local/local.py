@@ -14,7 +14,7 @@ import sys
 base_dir = '/home/szaszi/g/' # innen jön az utils
 sys.path.append(base_dir)
 
-import hashlib
+import bcrypt
 import utils
 import os.path
 import configuration
@@ -56,10 +56,13 @@ for fonok in utils.osztalyfonok:
 
 i = 2000
 diakok = []
+print('Ez igen hosszú lesz (majdnem 2500-ig)!')
 for sor in open('diak-jelszo.csv'):
     i += 1
-    oid, jelszo, nev, oszt = sor.strip().split(',')
-    digest = hashlib.sha256(jelszo.encode('utf-8')).hexdigest()
+    oid, password, nev, oszt = sor.strip().split(',')
+    print(i)
+    bpassword = password.encode('utf-8')
+    digest = bcrypt.hashpw(bpassword, bcrypt.gensalt()).decode('utf8')
     diakok.append("INSERT INTO 'Diak_base' VALUES (%s, '%s', '%s', '%s');" % (i, digest, nev, oszt))
 
 
