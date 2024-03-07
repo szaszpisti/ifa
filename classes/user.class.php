@@ -179,11 +179,11 @@ class User
                 break;
 
             case 'diak':
-                $jo = (hash('sha256', $jelszo) == $this->jelszo);
+                $jo = password_verify($jelszo, $this->jelszo);
                 break;
 
             case 'admin':
-                $jo = (hash('sha256', $jelszo) == $this->jelszo);
+                $jo = password_verify($jelszo, $this->jelszo);
                 if ($jo) {
                     $_SESSION['admin'] = TRUE;
                     $this->admin = TRUE;
