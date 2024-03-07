@@ -23,8 +23,30 @@ function get_meet_table() {
 	return $out;
 }
 
-if ($q == 'meet') {
-    print get_meet_table();
+function toggle_online() {
+    global $db, $FA;
+    $new_online = 1 - $FA->online;
+
+    $q = "UPDATE Admin SET online=$new_online WHERE id=" . fid;
+
+    if ( $db->query($q) ) {
+        Ulog(0, $q);
+    }
+    else {
+        Ulog($user->id, "Légy került a levesbe: $q!");
+    }
+
+    $data = $new_online==1 ? '(ONLINE)' : '';
+    return $data;
+}
+
+switch ($q) {
+    case('meet'):
+        print get_meet_table();
+        break;
+    case('online'):
+        print toggle_online();
+        break;
 }
 
 ?>

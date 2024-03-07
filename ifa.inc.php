@@ -316,8 +316,9 @@ function get_osztaly($oszt) {
 }
 
 function leiras() {
+    global $FA;
     $ret = file_get_contents('leiras.html');
-    if (ONLINE) {
+    if ($FA->online == 1) {
         $ret = str_replace('<div id="leiras">', file_get_contents('leiras-online.html'), $ret);
     }
     return $ret;

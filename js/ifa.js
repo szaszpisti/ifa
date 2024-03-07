@@ -14,3 +14,17 @@ function showMeet() {
         document.getElementById("meetList").innerHTML = '';
     }
 }
+
+function toggleOnline() {
+    /* toggle online */
+    var element = document.getElementById("online");
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function() {
+      if (this.readyState == 4 && this.status == 200) {
+        element.innerHTML = this.responseText;
+      }
+    };
+    xmlhttp.open("GET", "ajax.php?q=online", true);
+    xmlhttp.send();
+}
