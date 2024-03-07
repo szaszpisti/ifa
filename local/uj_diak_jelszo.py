@@ -33,8 +33,9 @@ def main():
 
     # Ha van már ilyen fájl (ma már játszottunk), akkor kilép
     if os.path.isfile(regifile):
-        print('Már van:', regifile)
-        sys.exit()
+        if __name__ == '__main__':
+            print('Már van:', regifile)
+            sys.exit()
 
     # a KIR-ben létező összes oid
     oids = Users.oids
