@@ -30,7 +30,7 @@ meets = {}
 # ID=1SoAgND9_R_qu_p8Mk8-XIDka2sF6iQ3jsOnbDf_ZdC8
 # gam user szasz.imre get drivefile $ID format csv targetfolder . targetname - | awk -F, '/@.*meet/{ print $2 "," $3 }' > meet.csv
 for sor in open('meet.csv'):
-    email, meet = map(str.strip, sor.split(','))
+    email, name, meet = map(str.strip, sor.split(','))
     if meet.startswith('meet'):
         meet = 'https://' + meet
     meets[email] = meet
