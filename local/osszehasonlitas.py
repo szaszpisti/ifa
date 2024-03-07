@@ -9,7 +9,7 @@ sys.path.append(base_dir)
 
 import sqlite3
 import utils
-import hashlib
+import bcrypt
 import uj_diak_jelszo
 
 # Elkészítjük a 'diak-jelszo.csv'-t, hogy a legújabb KIR-t tudjuk használni.
@@ -48,7 +48,7 @@ i = max_id
 for nev in B-A:
     i += 1
     d = diak_aktualis[nev]
-    digest = hashlib.sha256(d['jelszo'].encode('utf-8')).hexdigest()
+    digest = bcrypt.hashpw('password'.encode('utf-8'), bcrypt.gensalt()).decode('utf8')
     print("INSERT INTO 'Diak_base' VALUES (%s, '%s', '%s', '%s');" % (i, digest, d['nev'], d['oszt']))
 
 print('sqlite3', DB)
