@@ -1,3 +1,7 @@
+---
+papersize: a4
+geometry: margin=1.5cm
+---
 Iskolai Fogadóóra Adminisztráció
 ================================
 
@@ -116,27 +120,10 @@ a CGI modult (a2enmod cgi) és a futtatást az adott könyvtárra:
 
   <dd>Ezt az állományt töltik be először, tartalmazza a kereteket.</dd>
 
-<dt>OSZTALY</dt>
-
-  <dd>Az iskolában található osztályok listája, ez egyben a megjelenítés
-  formátuma is.</dd>
-
 <dt>osztaly.php</dt>
 
-  <dd>Az OSZTALY állomány alapján kirakja a bal oldali menübe az osztályok
-  listáját. Ha paraméterként osztályazonosítót kap, akkor azt az osztályt
-  ki is listázza. (&larr;osztaly.css)</dd>
-
-<dt>login.php</dt>
-
-  <dd>Bejelentkezés, authentikáció. Ellenőrzi, hogy a kért azonosító létezik-e,
-  beállítja a felhasználó identitását a session vagy a bejelentkezés
-  alapján. Ellenőrzi a bejelentkezési időszakot is (kivéve Adminnál).</dd>
-
-  <dd>A bejelentkezés ideje a szülők felé korlátozott, csak az előre
-  beállított bejelentkezési időszakban jelentkezhet be és módosíthatja a
-  foglalásokat – egyébként csak egy üzenetet kap, hogy nincs bejelentkezési
-  időszak. Az admin bármikor bejelentkezhet, módosíthat.</dd>
+  <dd>Kiírja a bal menüt: az osztályokat, és ha kell, az osztály ill. tanári
+  névsort.</dd>
 
 <dt>tanar.php</dt>
 
@@ -158,6 +145,10 @@ a CGI modult (a2enmod cgi) és a futtatást az adott könyvtárra:
   <dd>Új fogadónap bejegyzés létrehozása, és alapértelmezett vagy beállított
   értékekkel feltöltése. Innen lehet letölteni a kinyomtatandó táblázatot.</dd>
 
+<dt>ajax.php</dt>
+
+  <dd>A web-felületről hívott ajax-kéréseket valósítja meg.</dd>
+
 <dt>fogado-xls.cgi</dt>
 
   <dd>Az aktuális fogadóóra adataiból készít egy excel táblázatot. Az admin
@@ -167,7 +158,7 @@ a CGI modult (a2enmod cgi) és a futtatást az adott könyvtárra:
 
   <dd>Szülői összesített lista, a szülői bejelentkezés oldaláról érhető el.</dd>
 
-<dt>ifa.db</dt>
+<dt>db/ifa.db</dt>
 
   <dd>Fogadóóra példaadatbázis SQLite3 formátumban.</dd>
 
