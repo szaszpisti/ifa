@@ -11,4 +11,4 @@ rm -f $DB
 } | sqlite3 $DB
 
 chmod 660 $DB
-chgrp www-data $DB
+sudo chgrp www-data $DB
