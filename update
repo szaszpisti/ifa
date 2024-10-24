@@ -1,0 +1,41 @@
+#!/bin/bash
+
+function Exit() {
+	echo $1
+	exit 1
+}
+
+cd $(dirname $0)
+tip=${PWD##*/}
+
+function ask() {
+	echo -n "$1"
+	# -p 'message'
+	read -n1 c
+	ans_yes='iIyY'
+	ans_no='nN'
+
+	if [ "$c" == '' -o "$ans_yes" != "${ans_yes%${c}*}" ]; then
+		echo
+		return 0
+	fi
+	
+	if [ "$c" == $'\033' -o "$c" == 'q' -o "$ans_no" != "${ans_no%${c}*}" ]; then
+		echo
+		return 1
+	fi
+	exit 1
+}
+
+# ask "mehet? " && echo IGEN || echo NEM
+
+case "$HOSTNAME" in
+
+	ssi)
+		ask "Update $tip from BAKKER? " &&
+		rsync -Havx sis:www/ifa/ --delete ~/www/ifa
+
+		;;
+
+esac
+
