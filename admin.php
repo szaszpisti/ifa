@@ -191,7 +191,7 @@ Vege;
                     $_REQUEST['datum'], $FogadoIdo[0], $FogadoIdo[1], $_REQUEST['tartam'],
                     $_REQUEST['valid_kezd'], $_REQUEST['valid_veg']));
                 if (!$ret) {
-                    redirect($_SERVER['REQUEST_URL'] . "?tip=admin&page=0&error=1");
+                    redirect($_SERVER['SCRIPT_NAME'] . "?tip=admin&page=0&error=1");
                 }
 
             }

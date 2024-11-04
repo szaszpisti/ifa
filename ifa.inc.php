@@ -338,3 +338,13 @@ function get_link($url, $text) {
     return "<a href='$url'>$text</a>";
 }
 
+// $url should be an absolute url
+function redirect($url) {
+    if (headers_sent()) {
+        die('<script type="text/javascript">window.location=\'' . $url . '\';</script>');
+    } else {
+        header('Location: ' . $url);
+        die();
+    }
+}
+
