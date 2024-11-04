@@ -7,7 +7,7 @@ CREATE TABLE Admin (
         tartam INTEGER,
         valid_kezd TIMESTAMP WITHOUT TIME ZONE,
         valid_veg TIMESTAMP WITHOUT TIME ZONE,
-        online INTEGER NOT NULL
+        online INTEGER
     );
 CREATE TABLE Ulog (
         id INTEGER PRIMARY KEY,
