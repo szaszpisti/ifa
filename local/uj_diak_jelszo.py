@@ -9,7 +9,7 @@ A diak-jelszo.csv alapján fogjuk később a local.sql-t csinálni.
 """
 
 import sys
-base_dir = '/home/szaszi/g/'
+base_dir = '/usr/local/google/'
 sys.path.append(base_dir)
 
 from subprocess import Popen, PIPE

@@ -11,7 +11,7 @@ a "diak-jelszo.csv"-t az uj-diak-jelszo.py generálja.
 """
 
 import sys
-base_dir = '/home/szaszi/g/' # innen jön az utils
+base_dir = '/usr/local/google/' # innen jön az utils
 sys.path.append(base_dir)
 
 import bcrypt

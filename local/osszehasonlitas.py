@@ -4,7 +4,7 @@
 # az ifa.db névsorával.
 
 import sys
-base_dir = '/home/szaszi/g/'
+base_dir = '/usr/local/google/'
 sys.path.append(base_dir)
 
 import sqlite3
