@@ -23,6 +23,7 @@
 
 require_once('ifa.ini.php');
 require __DIR__ . '/vendor/autoload.php'; // vagy composerből
+require_once('/usr/share/php/tcpdf/tcpdf.php');
 
 /** Ha van tcpdf, akkor azt használjuk, egyébként az xls-t */
 if (class_exists('TCPDF')) {
