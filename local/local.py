@@ -14,11 +14,12 @@ import sys
 base_dir = '/usr/local/google/' # innen jön az utils
 sys.path.append(base_dir)
 
-import bcrypt
+import hashlib
 import utils
 import os.path
 import configuration
 
+config = configuration.config
 LOCAL = 'local.sql'
 
 # ha már van, akkor kilépünk
@@ -56,15 +57,14 @@ for fonok in utils.osztalyfonok:
 
 i = 2000
 diakok = []
-print('Ez igen hosszú lesz (majdnem 2500-ig)!')
-for sor in open('diak-jelszo.csv'):
+for sor in open('%s/%s/%s' % (base_dir, configuration.stanev, config['kir'])):
     i += 1
-    oid, password, nev, oszt = sor.strip().split(',')
-    print(i)
-    bpassword = password.encode('utf-8')
-    digest = bcrypt.hashpw(bpassword, bcrypt.gensalt()).decode('utf8')
-    diakok.append("INSERT INTO 'Diak_base' VALUES (%s, '%s', '%s', '%s');" % (i, digest, nev, oszt))
-
+    d = sor.strip().split(',')
+    oid, vnev, knev, osztaly = tuple(d)
+    nev = vnev + ' ' + knev
+    o = utils.Osztaly(osztaly, upper=True)
+    digest = hashlib.sha256(oid.encode('utf-8')).hexdigest()
+    diakok.append("INSERT INTO 'Diak_base' VALUES (%s, '%s', '%s', '%s');" % (i, digest, nev, o.oszt))
 
 with open(LOCAL, 'w') as out:
     print('PRAGMA foreign_keys=ON;\nBEGIN TRANSACTION;', file=out)

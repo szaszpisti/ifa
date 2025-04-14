@@ -131,7 +131,8 @@ class User
         $out .= "<table width=\"100%\"><tr><td>\n";
         $out .= "\n<h3 class='nowrap'>" . $this->nev . ($this->tip =='diak'?' ('.$this->onev.')':'') . "</h3>\n"
             . "<form name=\"login\" action=\"" . $_SERVER['REQUEST_URI'] . "\" method=\"POST\">\n"
-            . "  Jelszó: <input type=\"password\" size=\"8\" name=\"jelszo\" autofocus>\n"
+            . ($this->tip == 'admin' ? "  Jelszó: " : "  Oktatási azonosító: ")
+            . "<input type=\"password\" size=\"11\" name=\"jelszo\" autofocus>\n"
             . "  <input type=\"hidden\" name=\"id\" value=\"" . $this->id . "\">\n"
             . "  <input type=\"hidden\" name=\"tip\" value=\"" . $this->tip . "\">\n"
             . "  <input type=\"submit\" value=\"Belépés\">\n"
@@ -179,11 +180,11 @@ class User
                 break;
 
             case 'diak':
-                $jo = password_verify($jelszo, $this->jelszo);
+                $jo = (hash('sha256', $jelszo) == $this->jelszo);
                 break;
 
             case 'admin':
-                $jo = password_verify($jelszo, $this->jelszo);
+                $jo = (hash('sha256', $jelszo) == $this->jelszo);
                 if ($jo) {
                     $_SESSION['admin'] = TRUE;
                     $this->admin = TRUE;
