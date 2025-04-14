@@ -48,6 +48,8 @@ for sor in sorok:
     nev = vnev + ' ' + knev
     email = utils.get_email(oid)
     meet = meets.get(email, '')
+    if meet == '':
+        meet = meets.get(email.replace('szeged.', ''), '') # Van, hogy az email-cím ...@piarista.hu
     tanarok.append("INSERT INTO 'Tanar' VALUES (%s, NULL, '%s', '%s', '%s');" % (i, email, nev, meet))
 
 osztalyok = []
