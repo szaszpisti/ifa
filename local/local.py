@@ -18,6 +18,7 @@ import hashlib
 import utils
 import os.path
 import configuration
+from subprocess import run
 
 config = configuration.config
 LOCAL = 'local.sql'
@@ -77,4 +78,16 @@ with open(LOCAL, 'w') as out:
     print(file=out)
     print('END TRANSACTION;', file=out)
 
-print('./gen-db.sh\nUtána az ifa.db-t át kell rakni.', LOCAL)
+DB = 'ifa.db'
+
+if os.path.exists(DB):
+    os.remove(DB)
+ADMINPW = open('admin.password').read().strip()
+SQL = open('schema.sql').read().replace('#ADMINPW#', ADMINPW)
+SQL += open('local.sql').read()
+SQL += 'INSERT INTO Admin VALUES (0, "2000-01-01", 192, 228, 2, "2000-01-01 08:00", "3000-01-01 12:00", 0);'
+run(['sqlite3', DB], input=SQL, text=True)
+run(['chmod', '660', DB])
+run(['sudo', 'chgrp', 'www-data', DB])
+
+print('Utána az ifa.db-t át kell rakni a "db" mappába!')
