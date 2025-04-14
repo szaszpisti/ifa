@@ -1,7 +1,6 @@
 #!/usr/bin/python3
 
-# Összehasonlítja a diak_jelszo fájl aktuális névsorát
-# az ifa.db névsorával.
+# Összehasonlítja a KIR és az ifa.db aktuális névsorát
 
 import sys
 base_dir = '/usr/local/google/'
@@ -9,47 +8,43 @@ sys.path.append(base_dir)
 
 import sqlite3
 import utils
-import bcrypt
-import uj_diak_jelszo
+import hashlib
+import configuration
 
-# Elkészítjük a 'diak-jelszo.csv'-t, hogy a legújabb KIR-t tudjuk használni.
-uj_diak_jelszo.main()
-
+config = configuration.config
 DB = '../db/ifa.db'
-diak_jelszo = 'diak-jelszo.csv'
 
 conn = sqlite3.connect(DB)
 cur = conn.cursor()
 
-diak_regi = {} # {'d12a-Pumpa Pál': 2012, ... }
+# Az ifa.db diákok adatai
+diak_db = {} # {'d12a-Pumpa Pál': 2001, ... }
 q = "SELECT oszt || '-' || dnev, id FROM Diak_base"
 for row in cur.execute(q):
-    nev, diak_id = row
-    diak_regi[nev] = diak_id
+    diak_db[row[0]] = row[1]
 
-# Az aktuális diákok adatai
-diak_aktualis = {} # {'d12a-Pumpa Pál': 'titok', ... }
-for row in open(diak_jelszo):
-    oid, jelszo, nev, oszt = row.strip().split(',')
-    diak_aktualis[oszt + '-' + nev] = {'nev': nev, 'oszt': oszt, 'jelszo': jelszo}
+# Az aktuális (KIR) diákok adatai
+diak_kir = {} # {'d12a-Pumpa Pál': '12345678901', ... }
+for row in open('%s/%s/%s' % (base_dir, configuration.stanev, config['kir'])):
+    oid, vnev, knev, osztaly = row.strip().split(',')
+    o = utils.Osztaly(osztaly, upper=True)
+    nev = vnev + ' ' + knev
+    diak_kir[o.oszt + '-' + nev] = {'nev': nev, 'oszt': o.oszt, 'oid': oid}
 
-A = set(diak_regi)
-B = set(diak_aktualis)
+A = set(diak_db)
+B = set(diak_kir)
 
+print('sqlite3', DB)
 print('PRAGMA foreign_keys=ON;')
 # Ezek csak az SQL-ben vannak, törölhetők
 for nev in A-B:
-    print('DELETE FROM Diak_base WHERE id=%s; -- %s' % (diak_regi[nev], nev))
+    print('DELETE FROM Diak_base WHERE id=%s; -- %s' % (diak_db[nev], nev))
 
-print()
-max_id = max(diak_regi.values())
-i = max_id
 # Az új diákokat föl kell venni
+i = max(diak_db.values())
 for nev in B-A:
     i += 1
-    d = diak_aktualis[nev]
-    digest = bcrypt.hashpw('password'.encode('utf-8'), bcrypt.gensalt()).decode('utf8')
+    d = diak_kir[nev]
+    digest = hashlib.sha256(d['oid'].encode('utf-8')).hexdigest()
     print("INSERT INTO 'Diak_base' VALUES (%s, '%s', '%s', '%s');" % (i, digest, d['nev'], d['oszt']))
-
-print('sqlite3', DB)
 
