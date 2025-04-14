@@ -1,4 +1,13 @@
 
+<div id="leiras">
+
+<div id="tajekoztatoModal" class="modal">
+    <div class="modal-content">
+      <p>A bejelentkezéshez a jelszó helyett a diák <b>oktatási azonosítóját</b> kell használni.</p>
+        <button class="close-button" onclick="bezar()">Értem</button>
+    </div>
+</div>
+
 <script language="JavaScript" type="text/javascript"><!--
     function torol() {
         s = document.tabla.r;
@@ -6,9 +15,17 @@
             s[i].checked=0;
         }
     }
-  //--></script>
 
-<div id="leiras">
+    if (!localStorage.getItem('tajekoztatoMegjelenitve')) {
+        document.getElementById('tajekoztatoModal').style.display = 'block';
+    }
+
+    function bezar() {
+        localStorage.setItem('tajekoztatoMegjelenitve', 'true');
+        document.getElementById('tajekoztatoModal').style.display = 'none';
+    }
+
+//--></script>
 
 <h1>IFA - Iskolai Fogadóóra Adminisztráció</h1>
 
