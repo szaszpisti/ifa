@@ -22,7 +22,7 @@ import configuration
 config = configuration.config
 LOCAL = 'local.sql'
 
-# ha már van, akkor kilépünk
+# ha már van "local.sql", akkor kilépünk
 if os.path.isfile(LOCAL):
     print('Töröld a %s filet!' % LOCAL)
     sys.exit()
