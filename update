@@ -33,7 +33,7 @@ case "$HOSTNAME" in
 
 	ssi)
 		ask "Update $tip from BAKKER? " &&
-		rsync -Havx sis:www/ifa/ --delete ~/www/ifa
+		rsync -Havx sis:/usr/local/git/ifa/ --delete ~/www/ifa
 
 		;;
 
