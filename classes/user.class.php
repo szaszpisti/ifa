@@ -70,10 +70,12 @@ class User
         // $this -> tip, id, 
         // egyébként logout
 
+        /*
         // nem jó a típus vagy az id
         if (!in_array($tip, array('admin', 'tanar', 'diak')) || (!preg_match('/^[0-9]{1,10}$/', $id))) {
             throw new Exception( "Rossz tipp! tip: $tip, id: $id" );
         }
+         */
 
         // az admint is a diák táblából ellenőrizzük
         $table_name = (($tip == 'tanar') ? 'tanar' : 'diak');
