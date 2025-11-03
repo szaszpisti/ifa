@@ -52,11 +52,11 @@ class Fogadoora {
         $formatter->setPattern('yyyy. MMM d., EEEE');
         $this->datum_str = $formatter->format(strtotime($this->datum));
 
-        $formatter->setPattern('yyyy. MMM d., EEEE hh:mm');
+        $formatter->setPattern('yyyy. MMM d., EEEE HH:mm');
         $this->valid_kezd_str = $formatter->format(strtotime($this->valid_kezd));
         $this->valid_veg_str = $formatter->format(strtotime($this->valid_veg));
 
-        $formatter->setPattern('yyyy-MM-dd hh:mm:ss');
+        $formatter->setPattern('yyyy-MM-dd HH:mm:ss');
         $maiDatum = $formatter->format(time());
 
         $this->valid = ( ($this->valid_kezd <= $maiDatum) && ($maiDatum <= $this->valid_veg) );
