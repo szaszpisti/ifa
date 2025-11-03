@@ -57,9 +57,9 @@ class Fogadoora {
         $this->valid_veg_str = $formatter->format(strtotime($this->valid_veg));
 
         $formatter->setPattern('yyyy-MM-dd hh:mm:ss');
-        $MaiDatum = $formatter->format(time());
+        $maiDatum = $formatter->format(time());
 
-        $this->valid = ( ($this->valid_kezd <= $MaiDatum) && ($MaiDatum <= $this->valid_veg) );
+        $this->valid = ( ($this->valid_kezd <= $maiDatum) && ($maiDatum <= $this->valid_veg) );
 
         try { $res = $db->query("SELECT min(ido) AS min, max(ido) AS max FROM Fogado WHERE fid=" . $this->id);
         } catch (PDOException $e) { echo $e->getMessage(); }
