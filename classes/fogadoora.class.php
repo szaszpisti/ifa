@@ -46,14 +46,19 @@ class Fogadoora {
         foreach($row as $key => $value) {
             $this->$key = $value;
         }
-        // magyarul legyen a dátumszöveg
-        setlocale(LC_TIME, 'hu_HU.UTF-8');
-        $this->datum_str = strftime("%Y. %B %e., %A", strtotime($this->datum));
-        $this->valid_kezd_str = strftime("%Y. %B %e., %A %H:%M", strtotime($this->valid_kezd));
-        $this->valid_veg_str  = strftime("%Y. %B %e., %A %H:%M", strtotime($this->valid_veg ));
 
+        $formatter = new IntlDateFormatter('hu_HU', IntlDateFormatter::LONG, IntlDateFormatter::SHORT, 'Europe/Budapest');
 
-        $MaiDatum = date("Y-m-d H:i:s");
+        $formatter->setPattern('yyyy. MMM d., EEEE');
+        $this->datum_str = $formatter->format(strtotime($this->datum));
+
+        $formatter->setPattern('yyyy. MMM d., EEEE hh:mm');
+        $this->valid_kezd_str = $formatter->format(strtotime($this->valid_kezd));
+        $this->valid_veg_str = $formatter->format(strtotime($this->valid_veg));
+
+        $formatter->setPattern('yyyy-MM-dd hh:mm:ss');
+        $MaiDatum = $formatter->format(time());
+
         $this->valid = ( ($this->valid_kezd <= $MaiDatum) && ($MaiDatum <= $this->valid_veg) );
 
         try { $res = $db->query("SELECT min(ido) AS min, max(ido) AS max FROM Fogado WHERE fid=" . $this->id);
