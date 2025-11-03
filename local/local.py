@@ -49,7 +49,11 @@ for sor in sorok:
     email = utils.get_email(oid)
     meet = meets.get(email, '')
     if meet == '':
-        meet = meets.get(email.replace('szeged.', ''), '') # Van, hogy az email-cím ...@piarista.hu
+        try:
+            meet = meets.get(email.replace('szeged.', ''), '') # Van, hogy az email-cím ...@piarista.hu
+        except AttributeError:
+            print(f'{sor.strip().split(",")}\n - elment, de még benne van: KIR-tanar.csv\n - vagy nincs rendben az oktatási azonosítója.')
+            sys.exit()
     tanarok.append("INSERT INTO 'Tanar' VALUES (%s, NULL, '%s', '%s', '%s');" % (i, email, nev, meet))
 
 osztalyok = []
