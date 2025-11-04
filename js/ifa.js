@@ -28,3 +28,9 @@ function toggleOnline() {
     xmlhttp.open("GET", "ajax.php?q=online", true);
     xmlhttp.send();
 }
+
+function wrongPassword() {
+    d = document.getElementById('wrongPassword');
+    d.innerHTML = 'Sikertelen bejelentkezés!';
+    d.classList.add('fade-out');
+}

@@ -226,3 +226,26 @@ margin-left: .7em;
 	font-size: 20px;
 }
 
+@keyframes hide {
+	0% {
+		opacity: 1;
+		color: black;
+	}
+	70% {
+		opacity: 1;
+		color: black;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.fade-out {
+	animation: hide 3s;
+}
+#wrongPassword {
+	color: white;
+	padding-top: .3em;
+}
+.hidden { display: none; }
+

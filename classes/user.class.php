@@ -139,6 +139,7 @@ class User
             . "  <input type=\"hidden\" name=\"tip\" value=\"" . $this->tip . "\">\n"
             . "  <input type=\"submit\" value=\"Belépés\">\n"
             . "</form>\n\n"
+            . "<div id='wrongPassword'></div>\n\n"
             . "<td align=\"right\" valign=\"top\" class=\"sans\"><a href=\"?leiras\"> Leírás </a>\n</table>\n";
 
         return $out;
@@ -208,6 +209,7 @@ class User
             return TRUE;
         }
         else {
+            echo '<script type="text/javascript">document.addEventListener("DOMContentLoaded", wrongPassword);</script>'."\n";
             $this->logged_in = FALSE;
             return FALSE;
         }
