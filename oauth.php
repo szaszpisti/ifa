@@ -6,10 +6,10 @@ function oauth() {
     global $user;
 
     $out = '';
-    define('TITLE', 'IFA - Iskolai Fogadóóra Adminisztráció');
+    define('TITLE_IFA', 'IFA - Iskolai Fogadóóra Adminisztráció');
 
     $client = new Google_Client();
-    $client->setApplicationName(TITLE);
+    $client->setApplicationName(TITLE_IFA);
     $client->setClientId(CLIENT_ID);
     $client->setClientSecret(CLIENT_SECRET);
     $client->setRedirectUri(URI);
