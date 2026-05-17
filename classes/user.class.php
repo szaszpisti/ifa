@@ -70,18 +70,18 @@ class User
         // $this -> tip, id, 
         // egyébként logout
 
-        /*
         // nem jó a típus vagy az id
         if (!in_array($tip, array('admin', 'tanar', 'diak')) || (!preg_match('/^[0-9]{1,10}$/', $id))) {
             throw new Exception( "Rossz tipp! tip: $tip, id: $id" );
         }
-         */
 
         // az admint is a diák táblából ellenőrizzük
         $table_name = (($tip == 'tanar') ? 'tanar' : 'diak');
 
         try {
-            $user = $this->db->query("SELECT * FROM $table_name WHERE id=$id")->fetch(PDO::FETCH_ASSOC);
+            $stmt = $this->db->prepare("SELECT * FROM $table_name WHERE id=?");
+            $stmt->execute(array($id));
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
             // nincs találat
             if (isset($user['id'])) {
                 $user['tip'] = $tip;
@@ -198,6 +198,7 @@ class User
         // végül logoljuk és kilépünk
         if ($jo) {
             $_SESSION = array();
+            session_regenerate_id(true);
             $this->logged_in = TRUE;
             $_SESSION['logged_in'] = TRUE;
             foreach ($this->fields as $key) {

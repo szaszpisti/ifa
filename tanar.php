@@ -41,19 +41,23 @@ function tanar() {
             $db->beginTransaction();
             foreach($_POST as $key => $diak) {
                 if ( preg_match ("/^r([0-9]+)$/", $key, $match) ) {
-                    unset($q);
                     $ido = $match[1];
                     if (isset($TANAR->fogado_ido[$ido]['diak'])) {
-                        if ($diak=="x") $q = "DELETE FROM Fogado WHERE fid=" . fid . " AND tanar=" . $TANAR->id . " AND ido=" . $ido;
-                        elseif ($diak != $TANAR->fogado_ido[$ido]['diak'])
-                            $q = "UPDATE Fogado SET diak=" . $diak . " WHERE fid=" . fid . " AND tanar=" . $TANAR->id . " AND ido=" . $ido;
-                    }
-                    else {
-                        if ($diak != "x") $q = "INSERT INTO Fogado VALUES (" . fid . ", " . $TANAR->id . ", " . $ido . ", " . $diak . ")";
-                    }
-                    if (isset($q)) {
-                        $db->query($q);
-                        ulog(0, $q);
+                        if ($diak=="x") {
+                            $stmt = $db->prepare("DELETE FROM Fogado WHERE fid=? AND tanar=? AND ido=?");
+                            $stmt->execute(array(fid, $TANAR->id, $ido));
+                            ulog(0, "DELETE FROM Fogado WHERE fid=" . fid . " AND tanar=" . $TANAR->id . " AND ido=" . $ido);
+                        } elseif ($diak != $TANAR->fogado_ido[$ido]['diak']) {
+                            $stmt = $db->prepare("UPDATE Fogado SET diak=? WHERE fid=? AND tanar=? AND ido=?");
+                            $stmt->execute(array($diak, fid, $TANAR->id, $ido));
+                            ulog(0, "UPDATE Fogado SET diak=? WHERE fid=" . fid . " AND tanar=" . $TANAR->id . " AND ido=" . $ido);
+                        }
+                    } else {
+                        if ($diak != "x") {
+                            $stmt = $db->prepare("INSERT INTO Fogado VALUES (?, ?, ?, ?)");
+                            $stmt->execute(array(fid, $TANAR->id, $ido, $diak));
+                            ulog(0, "INSERT INTO Fogado VALUES (" . fid . ", " . $TANAR->id . ", " . $ido . ", ?)");
+                        }
                     }
                 }
             }

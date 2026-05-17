@@ -1,6 +1,12 @@
 <?php
 
+session_start();
 require_once('ifa.inc.php');
+
+if (!ADMIN) {
+    http_response_code(403);
+    exit;
+}
 
 $q = $_REQUEST["q"];
 

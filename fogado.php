@@ -279,13 +279,13 @@ function fogado($osszesit=FALSE) {
                 $USER_LOG[] = $validate[1];
             }
             if ( $validate[0] ) { // rendben, lehet adatbázisba rakni
-                $q = "UPDATE Fogado SET diak=" . $user->id . " WHERE fid=" . fid . " AND tanar=$Teacher AND ido=$Time";
-                if ( $db->query($q) ) {
+                $stmt = $db->prepare("UPDATE Fogado SET diak=? WHERE fid=? AND tanar=? AND ido=?");
+                if ( $stmt->execute(array($user->id, fid, $Teacher, $Time)) ) {
                     $FOGADO[$Teacher][$Time] = $user->id;
                     $USER_LOG[] = "--- RENDBEN: " . $FOGADO[$Teacher]['nev'] . ", " . FiveToString($Time) . " - bejegyezve.";
-                    Ulog($user->id, $q);
+                    Ulog($user->id, "UPDATE Fogado SET diak=" . $user->id . " WHERE fid=" . fid . " AND tanar=" . $Teacher . " AND ido=" . intval($Time));
                 }
-                else { Ulog($user->id, "Légy került a levesbe: $q!"); }
+                else { Ulog($user->id, "Légy került a levesbe: tanar=$Teacher, ido=$Time"); }
             }
         }
     }

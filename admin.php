@@ -45,7 +45,7 @@ function admin() {
     $Out = "<h3>Admin</h3>\n<hr>\n";
 
     if ($_REQUEST['page'] == 4) {
-        $Out .= "Fogadóóra bejegyezve: " . $_REQUEST['datum'] . "\n\n";
+        $Out .= "Fogadóóra bejegyezve: " . htmlspecialchars($_REQUEST['datum'], ENT_QUOTES, 'UTF-8') . "\n\n";
         $_REQUEST['page'] = 0;
     }
 
