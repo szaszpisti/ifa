@@ -63,7 +63,11 @@ try {
     $db = new PDO($dsn);
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
     $db->exec('PRAGMA foreign_keys = true;');
-} catch (PDOException $e) { hiba($e->getMessage()); }
+} catch (PDOException $e) {
+    error_log("IFA adatbázis-kapcsolódási hiba: " . $e->getMessage());
+    http_response_code(500);
+    die("<p><hr><b>!!! - Adatbázis hiba - !!!</b><hr>\n");
+}
 
 // először megkeressük az aktuális időpontot
 require_once('fogadoora.class.php');
@@ -227,6 +231,7 @@ function Tail() {
 function ulog($uid, $s) {
     if (__DEBUG__) return 0;
     global $db;
+    if (!$db) { error_log("IFA ulog($uid): $s"); return 0; }
     $res = $db->prepare("INSERT INTO Ulog (ido, uid, host, log) VALUES (?, ?, ?, ?)");
     $res->execute(array(date("Y-m-d H:i:s"), ADMIN?0:$uid, $_SERVER['REMOTE_ADDR'], $s));
 }
