@@ -91,7 +91,7 @@ if os.path.exists(DB):
 ADMINPW = open('admin.password').read().strip()
 SQL = open('schema.sql').read().replace('#ADMINPW#', ADMINPW)
 SQL += open('local.sql').read()
-SQL += 'INSERT INTO Admin VALUES (0, "2000-01-01", 192, 228, 2, "2000-01-01 08:00", "3000-01-01 12:00", 0);'
+SQL += "INSERT INTO Admin VALUES (0, '2000-01-01', 192, 228, 2, '2000-01-01 08:00', '3000-01-01 12:00', 0);"
 run(['sqlite3', DB], input=SQL, text=True)
 run(['chmod', '660', DB])
 run(['sudo', 'chgrp', 'www-data', DB])
