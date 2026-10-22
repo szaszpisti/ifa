@@ -44,7 +44,7 @@ function oauth() {
         $authUrl = $client->createAuthUrl();
         $out .= "  <div class='request'>\n"
         . "    <form action='$authUrl' method='POST'>\n"
-        . "      <h3>" . $user->nev . "</h3>\n"
+        . "      <h3>" . $user?->nev . "</h3>\n"
         . "      <input type='submit' value='Bejelentkezés a @szeged.piarista.hu azonosítóval' />\n"
         . "    </form>\n"
         . "  </div>\n";

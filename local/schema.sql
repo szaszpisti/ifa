@@ -54,7 +54,7 @@ CREATE VIEW Diak AS
                             T.tnev AS ofonev
                         FROM Osztaly AS O, Tanar AS T, Diak_base AS D
                         WHERE D.oszt = O.oszt AND O.ofo = T.id
-                    UNION SELECT 0, "#ADMINPW#", "Admin", "", "", "", ""; -- public
+                    UNION SELECT CAST(0 AS INTEGER), '#ADMINPW#', 'Admin', '', '', '', ''; -- public
 
 CREATE VIEW Ip as SELECT COUNT(host) AS num, host FROM Ulog WHERE ido > (SELECT MAX(valid_kezd) FROM admin) GROUP BY host;
 

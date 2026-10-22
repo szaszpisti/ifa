@@ -80,7 +80,9 @@ class User
 
         try {
             $stmt = $this->db->prepare("SELECT * FROM $table_name WHERE id=?");
-            $stmt->execute(array($id));
+            // egészként kötjük, mert a Diak view admin sora (UNION SELECT 0, ...) nem kap INTEGER affinitást
+            $stmt->bindValue(1, (int)$id, PDO::PARAM_INT);
+            $stmt->execute();
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
             // nincs találat
             if (isset($user['id'])) {
